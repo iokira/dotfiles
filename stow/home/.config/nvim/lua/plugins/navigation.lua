@@ -1,13 +1,11 @@
+local keys = require("core.profile").keys
+local plugins = require("core.profile").plugins
+
 return {
     -- telescope.nvim
-    -- `<Leader>s` - Find files
-    -- `<Leader>g` - Git ls-files
-    -- `<Leader>l` - Live grep
-    -- `<Leader>d` - Diagnostics
-    -- `<Leader>o` - Lists previously open files
-    -- `<Leader>f` - File browser
     {
         "nvim-telescope/telescope.nvim",
+        cond = plugins["nvim.telescope.nvim"],
         lazy = true,
         event = { "InsertEnter", "CmdLineEnter" },
         dependencies = {
@@ -19,25 +17,25 @@ return {
             local function telescope_buffer_dir()
                 return vim.fn.expand("%:p:h")
             end
-            vim.keymap.set("n", "<Leader>s", function()
+            vim.keymap.set("n", keys["nvim.find_files"], function()
                 require("telescope.builtin").find_files({
                     no_ignore = false,
                     hidden = true,
                 })
             end, { desc = "Find files", silent = true })
-            vim.keymap.set("n", "<Leader>g", function()
+            vim.keymap.set("n", keys["nvim.git_files"], function()
                 require("telescope.builtin").git_files()
             end, { desc = "Git ls-files", silent = true })
-            vim.keymap.set("n", "<Leader>l", function()
+            vim.keymap.set("n", keys["nvim.live_grep"], function()
                 require("telescope.builtin").live_grep()
             end, { desc = "Live grep", silent = true })
-            vim.keymap.set("n", "<Leader>d", function()
+            vim.keymap.set("n", keys["nvim.diagnostics"], function()
                 require("telescope.builtin").diagnostics()
             end, { desc = "Diagnostics", silent = true })
-            vim.keymap.set("n", "<Leader>o", function()
+            vim.keymap.set("n", keys["nvim.old_files"], function()
                 require("telescope.builtin").oldfiles()
             end, { desc = "Lists previously open files", silent = true })
-            vim.keymap.set("n", "<Leader>f", function()
+            vim.keymap.set("n", keys["nvim.file_browser"], function()
                 require("telescope").extensions.file_browser.file_browser({
                     path = "%:p:h",
                     cwd = telescope_buffer_dir(),
@@ -58,9 +56,11 @@ return {
             vim.api.nvim_create_user_command("Help", function()
                 require("telescope.builtin").help_tags()
             end, { desc = "Lists available help tags and opens a new window with the relevant help info on `<cr>`" })
-            vim.api.nvim_create_user_command("History", function()
-                require("telescope").extensions.noice.noice({})
-            end, { desc = "Shows the message history" })
+            if plugins["nvim.noice.nvim"] then
+                vim.api.nvim_create_user_command("History", function()
+                    require("telescope").extensions.noice.noice({})
+                end, { desc = "Shows the message history" })
+            end
             vim.api.nvim_create_user_command("Commits", function()
                 require("telescope.builtin").git_commits()
             end, { desc = "Lists commits for current directory with diff preview" })
@@ -73,7 +73,7 @@ return {
             vim.api.nvim_create_user_command("CommandHistory", function()
                 require("telescope.builtin").command_history()
             end, { desc = "Lists commands that were excuted recently, and reruns them on `<cr>`" })
-            vim.keymap.set("n", "q:", function()
+            vim.keymap.set("n", keys["nvim.command_history"], function()
                 require("telescope.builtin").command_history()
             end, { desc = "Lists commands that were excuted recently, and reruns them on `<cr>`", silent = true })
             vim.api.nvim_create_user_command("SearchHistory", function()
@@ -89,12 +89,14 @@ return {
         config = function()
             local actions = require("telescope.actions")
             local fb_actions = require("telescope").extensions.file_browser.actions
-            require("telescope").load_extension("noice")
+            if plugins["nvim.noice.nvim"] then
+                require("telescope").load_extension("noice")
+            end
             require("telescope").setup({
                 defaults = {
                     mappings = {
                         n = {
-                            ["q"] = actions.close,
+                            [keys["nvim.telescope_close"]] = actions.close,
                         },
                     },
                     file_ignore_patterns = {
@@ -117,13 +119,13 @@ return {
                         hijack_netrw = true,
                         mappings = {
                             ["i"] = {
-                                ["<C-w>"] = function()
+                                [keys["nvim.telescope_delete_word"]] = function()
                                     vim.cmd("normal vbd")
                                 end,
                             },
                             ["n"] = {
-                                ["h"] = fb_actions.goto_parent_dir,
-                                ["/"] = function()
+                                [keys["nvim.telescope_parent"]] = fb_actions.goto_parent_dir,
+                                [keys["nvim.telescope_insert"]] = function()
                                     vim.cmd("startinsert")
                                 end,
                             },
@@ -140,12 +142,12 @@ return {
     },
 
     -- hop.nvim
-    -- `<Leader>w` - Hop word
     {
         "smoka7/hop.nvim",
+        cond = plugins["nvim.hop.nvim"],
         lazy = true,
         init = function()
-            vim.keymap.set({ "n", "v" }, "<Leader>w", function()
+            vim.keymap.set({ "n", "v" }, keys["nvim.hop_word"], function()
                 require("hop").hint_words()
             end, { desc = "Hop to word", silent = true, remap = false })
         end,
@@ -159,6 +161,7 @@ return {
     -- nvim-navic
     {
         "SmiteshP/nvim-navic",
+        cond = plugins["nvim.nvim-navic"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         config = function()
@@ -199,16 +202,17 @@ return {
     },
 
     -- nvim-navbuddy
-    -- `<Leader>v` - Open Navbuddy
     {
         "SmiteshP/nvim-navbuddy",
+        cond = plugins["nvim.nvim-navbuddy"] and plugins["nvim.nvim-navic"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         dependencies = {
             { "MunifTanjim/nui.nvim" },
+            { "SmiteshP/nvim-navic" },
         },
         init = function()
-            vim.keymap.set("n", "<Leader>v", function()
+            vim.keymap.set("n", keys["nvim.navbuddy"], function()
                 require("nvim-navbuddy").open()
             end, { desc = "Open Navbuddy", silent = true })
         end,

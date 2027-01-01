@@ -1,4 +1,5 @@
 local wezterm = require("wezterm")
+local colors = require("lua.core.profile").colors
 local config = {}
 
 local mux = wezterm.mux
@@ -22,8 +23,8 @@ wezterm.on("update-right-status", function(window, _)
         leader = "LEADER"
     end
     window:set_right_status(wezterm.format({
-        { Foreground = { Color = "#7e9cd8" } },
-        { Background = { Color = "#000000" } },
+        { Foreground = { Color = colors.accent } },
+        { Background = { Color = colors.bg } },
         { Text = leader },
     }))
 end)

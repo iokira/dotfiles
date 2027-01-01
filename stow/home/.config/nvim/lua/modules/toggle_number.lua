@@ -1,4 +1,4 @@
-local toggle_number_key = "<Leader>n"
+local toggle_number_key = require("core.profile").keys["nvim.toggle_number"]
 
 local toggle_number = function()
     if vim.o.number == false then

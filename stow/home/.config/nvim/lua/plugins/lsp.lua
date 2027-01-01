@@ -1,15 +1,18 @@
+local keys = require("core.profile").keys
+local plugins = require("core.profile").plugins
+
 return {
     -- nvim-cmp
     {
         "hrsh7th/nvim-cmp",
+        cond = plugins["nvim.nvim-cmp"],
         lazy = true,
         event = { "InsertEnter", "CmdLineEnter" },
         dependencies = {
-            { "neovim/nvim-lspconfig" },
+            { "hrsh7th/cmp-nvim-lsp" },
             { "hrsh7th/cmp-buffer" },
             { "hrsh7th/cmp-path" },
             { "hrsh7th/cmp-cmdline" },
-            { "hrsh7th/nvim-cmp" },
             { "hrsh7th/cmp-vsnip" },
             { "hrsh7th/vim-vsnip" },
             { "onsails/lspkind.nvim" },
@@ -21,10 +24,12 @@ return {
         config = function()
             vim.opt.completeopt = "menu,menuone,noselect"
             local cmp = require("cmp")
-            local cmp_autopairs = require("nvim-autopairs.completion.cmp")
             local lspkind = require("lspkind")
             local luasnip = require("luasnip")
-            cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
+            if plugins["nvim.nvim-autopairs"] then
+                local cmp_autopairs = require("nvim-autopairs.completion.cmp")
+                cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
+            end
             cmp.setup({
                 snippet = {
                     expand = function(args)
@@ -36,18 +41,18 @@ return {
                     documentation = cmp.config.window.bordered(),
                 },
                 mapping = cmp.mapping.preset.insert({
-                    ["<C-p>"] = cmp.mapping.select_prev_item(),
-                    ["<C-n>"] = cmp.mapping.select_next_item(),
-                    ["<C-f>"] = cmp.mapping.complete(),
-                    ["<C-e>"] = cmp.mapping.close(),
-                    ["<C-k>"] = cmp.mapping(function(fallback)
+                    [keys["nvim.cmp_previous"]] = cmp.mapping.select_prev_item(),
+                    [keys["nvim.cmp_next"]] = cmp.mapping.select_next_item(),
+                    [keys["nvim.cmp_complete"]] = cmp.mapping.complete(),
+                    [keys["nvim.cmp_close"]] = cmp.mapping.close(),
+                    [keys["nvim.cmp_snippet"]] = cmp.mapping(function(fallback)
                         if luasnip.expand_or_jumpable() then
                             luasnip.expand_or_jump()
                         else
                             fallback()
                         end
                     end, { "i", "s" }),
-                    ["<C-CR>"] = cmp.mapping.confirm({
+                    [keys["nvim.cmp_confirm"]] = cmp.mapping.confirm({
                         behavior = cmp.ConfirmBehavior.Replace,
                         select = true,
                     }),
@@ -108,6 +113,7 @@ return {
     -- nvim-lspconfig + mason
     {
         "neovim/nvim-lspconfig",
+        cond = plugins["nvim.nvim-lspconfig"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         dependencies = {
@@ -130,17 +136,20 @@ return {
                     })
                 end,
             },
-            { "hrsh7th/cmp-nvim-lsp" },
         },
     },
 
     -- actions-preview.nvim
-    -- `gx` - Code actions with preview
     {
         "aznhe21/actions-preview.nvim",
+        cond = plugins["nvim.actions-preview.nvim"],
         lazy = true,
+        -- Keep a supported preview backend when Telescope and Noice are both off.
+        dependencies = { "MunifTanjim/nui.nvim" },
         init = function()
-            vim.keymap.set({ "v", "n" }, "gx", require("actions-preview").code_actions)
+            vim.keymap.set({ "v", "n" }, keys["nvim.code_actions"], function()
+                require("actions-preview").code_actions()
+            end, { desc = "Preview code actions" })
         end,
     },
 }

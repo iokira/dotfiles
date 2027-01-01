@@ -1,4 +1,5 @@
 local global = require("core.global")
+local profile = require("core.profile")
 local vim = vim
 
 local createdir = function()
@@ -39,14 +40,33 @@ local disable_distribution_plugins = function()
     vim.g.loaded_ruby_provider = 0
     vim.g.loaded_node_provider = 0
     vim.g.loaded_perl_provider = 0
-    vim.g.loaded_netrw = 1
-    vim.g.loaded_netrwPlugin = 1
+    if profile.plugins["nvim.telescope.nvim"] then
+        vim.g.loaded_netrw = 1
+        vim.g.loaded_netrwPlugin = 1
+    end
 end
 
 local leader_map = function()
-    vim.g.mapleader = " "
-    vim.api.nvim_set_keymap("n", " ", "", { noremap = true })
-    vim.api.nvim_set_keymap("x", " ", "", { noremap = true })
+    vim.g.mapleader = profile.keys["nvim.leader"]
+    vim.keymap.set({ "n", "x" }, "<Leader>", "<Nop>")
+end
+
+local function brightness(hex)
+    local r, g, b = hex:match("^#(%x%x)(%x%x)(%x%x)$")
+    return 299 * tonumber(r, 16) + 587 * tonumber(g, 16) + 114 * tonumber(b, 16)
+end
+
+local function set_background()
+    local c = profile.colors
+    vim.o.background = brightness(c.bg) > brightness(c.fg) and "light" or "dark"
+    if not profile.plugins["nvim.nightfox.nvim"] then
+        vim.cmd.colorscheme("default")
+        vim.api.nvim_set_hl(0, "Normal", { fg = c.fg, bg = "NONE" })
+        vim.api.nvim_set_hl(0, "Comment", { fg = c.muted })
+        vim.api.nvim_set_hl(0, "Function", { fg = c.accent })
+        vim.api.nvim_set_hl(0, "String", { fg = c.green })
+        vim.api.nvim_set_hl(0, "Statement", { fg = c.purple })
+    end
 end
 
 local bootstrap_lazy = function()
@@ -69,6 +89,7 @@ local load_core = function()
     createdir()
     disable_distribution_plugins()
     leader_map()
+    set_background()
     bootstrap_lazy()
     require("core.options")
     require("keymap")

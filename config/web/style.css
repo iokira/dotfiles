@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  --edge: #303540;
+  --panel: #191c23;
+  --subtle: #9ca7b9;
+  --text: #ebeff6;
+  --blue: #98baff;
+  --mint: #8cdcb5;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  color: var(--text);
+  background: #111319;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+button, input, select { font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: 7px; background: var(--panel); padding: 8px 13px }
+button, select, input[type=color], input[type=checkbox] { cursor: pointer }
+button:hover:enabled, select:hover { border-color: var(--subtle) }
+button:disabled { cursor: default; opacity: .5 }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+input { background: #111319 }
+input[aria-invalid=true] { border-color: #ed938e }
+.primary { background: var(--blue); border-color: transparent; color: #10182a; font-weight: 650 }
+.primary:hover:enabled { background: #b1ceff }
+.wrap { max-width: 1170px; margin: auto; padding-inline: clamp(16px, 4vw, 48px) }
+header { position: sticky; top: 0; z-index: 1; background: #15181f; border-bottom: 1px solid var(--edge) }
+.bar, nav, button, h1, .actions, .filters, .title, .preview-label, .row, h3 { display: flex; align-items: center; gap: 10px }
+.bar { padding-block: 19px 12px; gap: 20px }
+h1 { font: 650 23px var(--mono); letter-spacing: -.05em }
+svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; width: 19px; height: 19px }
+h1 svg { stroke-width: 2.4; width: 30px; height: 30px; padding: 3px; border-radius: 8px; color: var(--mint); border: 1px solid #34524b; background: #1d312e }
+#status { color: var(--subtle); font-size: 13px }
+.actions, .end, #close { margin-left: auto }
+nav { gap: 28px }
+nav button { color: var(--subtle); border: 0; background: none; border-radius: 0; padding: 13px 1px; border-bottom: 2px solid transparent }
+nav button[aria-pressed=true] { color: var(--blue); border-bottom-color: currentColor }
+nav button:hover:enabled { color: var(--text) }
+main { padding-block: 32px 64px }
+.title, .preview-label { justify-content: space-between; margin-bottom: 24px }
+h2 { font-size: 21px; font-weight: 650 }
+p, small { color: var(--subtle); font-size: 13px }
+.title p { margin-top: 4px }
+.palette { display: grid; grid-template-columns: 1fr 1.18fr; gap: clamp(24px, 4vw, 54px) }
+.palette > div { min-width: 0 }
+#swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start }
+.swatch { display: grid; align-items: center; grid-template-columns: 48px auto; gap: 0 12px; padding: 15px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel) }
+.swatch label { font-weight: 550 }
+input[type=color] { width: 48px; height: 48px; padding: 0; grid-row: span 2; border: 1px solid #ffffff38; overflow: hidden }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
+input[type=color]::-webkit-color-swatch { border: none }
+input[type=color]::-moz-color-swatch { border: none }
+.hex { width: 9ch; padding: 3px 0; font: 14px var(--mono); color: var(--subtle); background: transparent; border-radius: 2px; border: 0; border-bottom: 1px solid transparent }
+.hex:hover { border-color: var(--subtle) }
+.preview-label { margin-bottom: 12px; font-weight: 600 }
+#compare { padding: 4px 9px; font-size: 12px; font-weight: 400 }
+#compare[aria-pressed=true] { color: var(--blue); border-color: var(--blue) }
+.terminal { border: 1px solid #3a4150; border-radius: 12px; background: var(--bg); color: var(--fg); font: 13px/1.7 var(--mono); overflow: hidden; box-shadow: 0 10px 30px #0002 }
+.chrome { position: relative; display: flex; gap: 7px; padding-left: 15px; align-items: center; background: #242932; height: 34px; color: #bcc4d3; font: 12px var(--mono) }
+.chrome i { width: 10px; height: 10px; background: #e77e7b; border-radius: 50% }
+.chrome i:nth-child(2) { background: #e3b66b }
+.chrome i:nth-child(3) { background: #89c88d }
+.chrome span { position: absolute; left: 50%; transform: translateX(-50%) }
+.code { padding: 18px 0; overflow-x: auto }
+.code > div { white-space: pre }
+.code b { display: inline-block; width: 4.5ch; color: var(--muted); padding-left: 1.5ch; font-weight: normal }
+.line { background: color-mix(in srgb, var(--fg) 7%, transparent) }
+.line b { color: var(--fg) }
+.cursor { display: inline-block; width: 1ch; height: 1.2em; background: var(--accent); vertical-align: text-bottom }
+.modeline { display: flex; align-items: center; gap: 12px; padding-right: 14px; background: color-mix(in srgb, var(--fg) 10%, transparent) }
+.modeline strong { color: var(--bg); background: var(--accent); padding: 2px 12px }
+.shell { padding: 15px 16px; border-bottom: 1px solid var(--accent) }
+.tmux { padding: 5px 14px }
+.tabs { display: flex; gap: 16px; background: #0002; padding: 6px 14px; border-top: 1px solid #ffffff10 }
+.dim { color: var(--muted) }
+.blue { color: var(--accent) }
+.purple { color: var(--purple) }
+.cyan { color: var(--cyan) }
+.green { color: var(--green) }
+.orange { color: var(--orange) }
+.yellow { color: var(--yellow) }
+.red { color: var(--red) }
+#contrast { margin-top: 14px }
+#contrast.low { color: #f0c085 }
+.filters input { width: clamp(160px, 20vw, 240px) }
+#warnings, #message, #notice { white-space: pre-line; overflow-wrap: anywhere; padding: 12px 16px; color: #f0c085; border-radius: 8px; background: #f0c08511; margin-bottom: 15px; font-size: 13px }
+#warnings { position: sticky; top: 133px; max-height: 19vh; overflow: auto; background: #352c20; border: 1px solid #635136 }
+#message.success { color: var(--mint); background: #8cdcb510 }
+.group { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; margin-bottom: 24px }
+h3, .row { padding: 12px 20px; overflow-wrap: anywhere }
+h3 { font-size: 15px; color: var(--blue) }
+h3 small { font-weight: normal }
+.row { border-top: 1px solid var(--edge); justify-content: space-between }
+.row:hover { background: #ffffff04 }
+.row small { display: block; font-size: 12px; margin-top: 1px }
+.row input[type=text] { width: 18ch; font: 14px var(--mono); text-align: center }
+.row input[type=checkbox] { appearance: none; margin: 0; width: 40px; height: 24px; padding: 3px; border: none; background: #464c59; border-radius: 14px; flex: none }
+.row input[type=checkbox]::after { content: ""; width: 18px; height: 18px; display: block; border-radius: 50%; background: var(--text) }
+.row input:checked { background: var(--mint) }
+.row input:checked::after { transform: translateX(16px); background: #10241f }
+.changed { box-shadow: inset 3px 0 var(--blue) }
+dialog { width: min(880px, 95vw); padding: 0 24px 24px; background: var(--panel); color: inherit; border: 1px solid var(--edge); border-radius: 14px }
+dialog::backdrop { background: #07090ebf }
+dialog p { margin-bottom: 12px }
+dialog .actions { justify-content: flex-end }
+#close { font-size: 24px; line-height: 1; padding: 3px 7px }
+pre { margin: 0 0 20px; background: #0e1117; color: var(--subtle); border-radius: 8px; padding: 12px; max-height: 49vh; overflow: auto; font: 13px/1.7 var(--mono) }
+pre span { display: block; min-width: max-content }
+.add { color: var(--mint); background: #8cdcb510 }
+.remove { color: #f49597; background: #f4959710 }
+.range { color: var(--blue) }
+@media (max-width: 930px) {
+  .palette { grid-template-columns: 1fr }
+  #swatches { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+  .swatch { padding: 10px; gap: 0 8px }
+  .title { flex-wrap: wrap }
+}
+@media (max-width: 630px) {
+  .bar { flex-wrap: wrap; gap: 10px }
+  #status { margin-left: auto }
+  #warnings { top: 172px }
+  header .actions { width: 100%; justify-content: flex-end }
+  header .actions button { flex: 1; justify-content: center; padding: 7px }
+  nav { justify-content: space-between; gap: 0 }
+  nav button { gap: 5px; font-size: 13px }
+  main { padding-block: 20px }
+  .filters, .filters input { min-width: 0; width: 100% }
+  .filters select { max-width: 52% }
+  #swatches { grid-template-columns: 1fr 1fr; gap: 8px }
+  .swatch { grid-template-columns: 32px auto; padding: 9px; font-size: 13px }
+  input[type=color] { width: 32px; height: 40px }
+  .terminal { font-size: 11px }
+  h3, .row { padding: 10px 12px }
+  h3 { flex-wrap: wrap; gap: 5px }
+  .row input[type=text] { width: 14ch; padding: 8px 4px }
+  dialog { padding-inline: 14px }
+}

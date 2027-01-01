@@ -1,20 +1,22 @@
+local keys = require("core.profile").keys
+local plugins = require("core.profile").plugins
+
 return {
     -- gitsigns.nvim
-    -- `]c` - Jump to next git hunk
-    -- `[c` - Jump to previous git hunk
     {
         "lewis6991/gitsigns.nvim",
+        cond = plugins["nvim.gitsigns.nvim"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         init = function()
-            vim.keymap.set("n", "]c", function()
+            vim.keymap.set("n", keys["nvim.hunk_next"], function()
                 if vim.wo.diff then
                     vim.cmd.normal({ "]c", bang = true })
                 else
                     require("gitsigns").nav_hunk("next")
                 end
             end, { desc = "Jump to next git hunk", silent = true })
-            vim.keymap.set("n", "[c", function()
+            vim.keymap.set("n", keys["nvim.hunk_prev"], function()
                 if vim.wo.diff then
                     vim.cmd.normal({ "[c", bang = true })
                 else

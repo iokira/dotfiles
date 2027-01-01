@@ -51,10 +51,12 @@ usage() {
 Usage: dotfiles <command>
 
 Commands:
-  plan       Preview link changes
-  install    Install packages and link dotfiles
-  uninstall  Remove links managed by GNU Stow
-  help       Show this help
+  config [--no-open]    Edit themes, shortcuts and plugins in a local browser
+  generate [--check]    Render config/settings.json or check for drift
+  plan                  Preview link changes
+  install               Install packages and link dotfiles
+  uninstall             Remove links managed by GNU Stow
+  help                  Show this help
 EOF
 }
 
@@ -200,6 +202,10 @@ uninstall() {
 }
 
 case ${1:-help} in
+config | generate)
+    command -v python3 >/dev/null 2>&1 || fail "Python 3.9+ is required. Run: brew install python"
+    exec python3 -B "$REPOSITORY_DIR/config/cli.py" "$@"
+    ;;
 plan)
     plan
     ;;

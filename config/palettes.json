@@ -1,0 +1,50 @@
+{
+  "Ink": {
+    "bg": "#16161d",
+    "fg": "#dcd7ba",
+    "muted": "#9295a6",
+    "accent": "#7e9cd8",
+    "green": "#98bb6c",
+    "orange": "#ffa066",
+    "red": "#e46876",
+    "yellow": "#e6c384",
+    "purple": "#957fb8",
+    "cyan": "#7fb4ca"
+  },
+  "Fjord": {
+    "bg": "#101d29",
+    "fg": "#e4eef8",
+    "muted": "#89a4bd",
+    "accent": "#67c7e2",
+    "green": "#97d5a0",
+    "orange": "#efae78",
+    "red": "#fa858f",
+    "yellow": "#e5cb80",
+    "purple": "#baa2ff",
+    "cyan": "#74d6c7"
+  },
+  "Ember": {
+    "bg": "#221b20",
+    "fg": "#f7e8da",
+    "muted": "#ac9596",
+    "accent": "#f3ac79",
+    "green": "#9ec99a",
+    "orange": "#ff9970",
+    "red": "#ef858e",
+    "yellow": "#eaca87",
+    "purple": "#d6a6e6",
+    "cyan": "#89c9ce"
+  },
+  "Paper": {
+    "bg": "#f7f5ee",
+    "fg": "#262a38",
+    "muted": "#656877",
+    "accent": "#315caa",
+    "green": "#35693f",
+    "orange": "#a4490a",
+    "red": "#ae3046",
+    "yellow": "#865d07",
+    "purple": "#78449a",
+    "cyan": "#16666f"
+  }
+}

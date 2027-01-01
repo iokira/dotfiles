@@ -32,12 +32,4 @@ set fileformat=unix
 set fileencodings=utf-8,sjis
 set spell
 
-nnoremap gj :action GotoNextError<CR>
-nnoremap gk :action GotoPreviousError<CR>
-
-set surround
-
-let mapleader=" "
-set easymotion
-map <Leader> <Plug>(easymotion-prefix)
-map <Leader>w <Plug>(easymotion-bd-w)
+source ~/.config/ideavim/profile.vim

@@ -52,8 +52,6 @@ export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
 
 # fzf functions
-bindkey '^p' fzf-history-widget
-bindkey '^g' fzf-cd-widget
 
 fb() {
     local branches branch
@@ -70,8 +68,8 @@ fd() {
 fl() {
     git log --graph --color=always \
         --format="%C(auto)%h%d %s %C(black)%C(bold)%cr" "$@" |
-    fzf --ansi --no-sort --reverse --tiebreak=index --bind=ctrl-s:toggle-sort \
-        --bind "ctrl-m:execute:
+    fzf --ansi --no-sort --reverse --tiebreak=index --bind="${__dotfiles_log_toggle}:toggle-sort" \
+        --bind "${__dotfiles_log_show}:execute:
             (grep -o '[a-f0-9]\{7\}' | head -1 |
                 xargs -I % sh -c 'git show --color=always % | less -R') << 'FZF-EOF'
                 {}
@@ -137,7 +135,4 @@ export PATH="$HOME/go/bin:$PATH"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(starship init zsh)"
 
-# plugins
-source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-bindkey '^f' autosuggest-accept
+source "$HOME/.config/zsh/profile.zsh"

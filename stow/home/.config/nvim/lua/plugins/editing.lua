@@ -1,7 +1,11 @@
+local keys = require("core.profile").keys
+local plugins = require("core.profile").plugins
+
 return {
     -- nvim-autopairs
     {
         "windwp/nvim-autopairs",
+        cond = plugins["nvim.nvim-autopairs"],
         lazy = true,
         event = "InsertEnter",
         config = function()
@@ -12,6 +16,7 @@ return {
     -- nvim-ts-autotag
     {
         "windwp/nvim-ts-autotag",
+        cond = plugins["nvim.nvim-ts-autotag"],
         lazy = true,
         event = "InsertEnter",
         config = function()
@@ -30,6 +35,7 @@ return {
     -- delete(functi*on calls)     dsf             function calls
     {
         "kylechui/nvim-surround",
+        cond = plugins["nvim.nvim-surround"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         config = function()
@@ -38,22 +44,15 @@ return {
     },
 
     -- Comment.nvim
-    -- `gcc` - Toggles the current line using linewise comment
-    -- `gc`  - Toggles the region using linewise comment
     {
         "numToStr/Comment.nvim",
-        lazy = true,
-        event = { "CursorHold", "CursorHoldI" },
-        init = function()
-            vim.keymap.set("n", "gc", function()
-                require("Comment.api").call("toggle.linewise", "g@")
-            end, { desc = "Toggle comment on current line", silent = true, expr = true })
-            vim.keymap.set("n", "gcc", function()
-                require("Comment.api").call("toggle.linewise.current", "g@$")
-            end, { desc = "Toggle comment on current line", silent = true, expr = true })
-        end,
+        cond = plugins["nvim.Comment.nvim"],
+        lazy = false,
         config = function()
-            require("Comment").setup({})
+            require("Comment").setup({
+                opleader = { line = keys["nvim.comment"] },
+                toggler = { line = keys["nvim.comment_line"] },
+            })
         end,
     },
 }

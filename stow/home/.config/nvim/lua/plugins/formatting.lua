@@ -1,7 +1,10 @@
+local plugins = require("core.profile").plugins
+
 return {
     -- formatter.nvim
     {
         "mhartington/formatter.nvim",
+        cond = plugins["nvim.formatter.nvim"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         config = function()
@@ -55,6 +58,7 @@ return {
     -- nvim-lint
     {
         "mfussenegger/nvim-lint",
+        cond = plugins["nvim.nvim-lint"],
         lazy = true,
         event = { "CursorHold", "CursorHoldI" },
         config = function()
