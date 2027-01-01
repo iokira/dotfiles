@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dotfiles · 設定</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231d312e'/%3E%3Cpath d='M5 5l7 7-7 7m8 0h7' fill='none' stroke='%238cdcb5' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <h1><svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8 0h7"/></svg>dotfiles</h1>
+      <span id="status" role="status">読み込み中…</span>
+      <div class="actions">
+        <button id="reset" disabled>変更を破棄</button>
+        <button id="review" class="primary" disabled>差分を確認 <span id="count"></span></button>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="設定カテゴリ">
+      <button data-tab="colors" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5.8"/><circle cx="8" cy="15" r="5.8"/><circle cx="16" cy="15" r="5.8"/></svg>配色</button>
+      <button data-tab="keys" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>キーマップ</button>
+      <button data-tab="plugins" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 0 6 0h5v6a3 3 0 1 1 0 6v5h-5a3 3 0 1 0-6 0H3v-5a3 3 0 1 0 0-6z"/></svg>プラグイン</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div id="message" role="alert" hidden></div>
+    <section id="colors" hidden>
+      <div class="title">
+        <div><h2>カラーパレット</h2><p>色見本か HEX 値を編集すると、表示例に反映されます。</p></div>
+        <select id="preset" aria-label="配色プリセット"></select>
+      </div>
+      <div class="palette">
+        <div id="swatches"></div>
+        <div>
+          <div class="preview-label">プレビュー
+            <button id="compare" aria-pressed="false">保存済みの配色を見る</button>
+          </div>
+          <div class="terminal" aria-label="WezTerm・Neovim・Starship・tmux の表示例">
+            <div class="chrome"><i></i><i></i><i></i><span>dotfiles — WezTerm</span></div>
+            <div class="code"><div><b>1</b><span class="dim">-- ~/.config/nvim/init.lua</span></div>
+              <div><b>2</b><span class="purple">local</span> <span class="cyan">editor</span> = <span class="blue">require</span>(<span class="green">"core"</span>)</div>
+              <div><b>3</b></div>
+              <div><b>4</b><span class="purple">if not</span> vim.g.vscode <span class="purple">then</span></div>
+              <div class="line"><b>5</b>    editor.<span class="blue">setup</span>({ <span class="yellow">width</span> = <span class="orange">4</span> })<span class="cursor"></span></div>
+              <div><b>6</b><span class="purple">end</span></div>
+            </div>
+            <div class="modeline"><strong>NORMAL</strong> <span>init.lua</span><span class="end">utf-8&nbsp; lua&nbsp; 5:32</span></div>
+            <div class="shell"><span class="blue">~/dotfiles</span> on <span class="red">⎇ develop</span> took <span class="orange">2s</span><br><span class="green">❯</span> ./dotfiles config</div>
+            <div class="tmux">Session: dev / <span class="blue">1* dotfiles</span> / <span class="dim">2 zsh</span></div>
+            <div class="tabs"><span class="blue">1 dotfiles / nvim</span><span class="dim">2 ~ / zsh</span></div>
+          </div>
+          <p id="contrast"></p>
+        </div>
+      </div>
+    </section>
+    <section id="list" hidden>
+      <div class="title">
+        <div><h2 id="heading"></h2><p id="hint"></p></div>
+        <div class="filters">
+          <select id="filter" aria-label="アプリで絞り込む"></select>
+          <input type="search" id="search" aria-label="設定を検索" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+      <div id="warnings" role="status" hidden></div>
+      <div id="groups"></div>
+    </section>
+    <noscript>設定画面を使うには JavaScript を有効にしてください。</noscript>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="bar">
+      <h2 id="dialog-title">変更の確認</h2>
+      <button id="close" aria-label="閉じる">×</button>
+    </div>
+    <p>保存するとリポジトリ内の設定と生成ファイルを更新します。</p>
+    <div id="notice" role="status" hidden></div>
+    <pre id="diff" tabindex="0"></pre>
+    <div class="actions">
+      <button id="cancel">編集に戻る</button>
+      <button id="save" class="primary" disabled>保存する</button>
+    </div>
+  </dialog>
+</body>
+</html>
